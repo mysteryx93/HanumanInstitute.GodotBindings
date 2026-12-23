@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[node name="ChoiceCard" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Choice"
+
+[node name="Name" type="Label" parent="."]
+autowrap_mode = 3
+metadata/data_bind = "Name"

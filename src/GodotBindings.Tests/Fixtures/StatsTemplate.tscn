@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[node name="StatsTemplate" type="VBoxContainer"]
+metadata/data_type = "Stats"
+
+[node name="Level" type="Label" parent="."]
+metadata/data_bind = "Level"
+
+[node name="Rival" type="Label" parent="."]
+metadata/data_bind = "Rival.Level | Format=Rival: {0}"
+
+[node name="Difficulty" type="Label" parent="."]
+
+[node name="Help" type="RichTextLabel" parent="."]
+text = "Controls
+[b]WASD[/b] move"
+metadata/data_bind_visible = "!Muted"

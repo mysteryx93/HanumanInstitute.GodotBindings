@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://tests/scenes/derived.tscn" id="1"]
+
+[node name="Outer" type="Control"]
+
+[node name="Shop" parent="." instance=ExtResource("1")]
+metadata/data_context = "Shop"

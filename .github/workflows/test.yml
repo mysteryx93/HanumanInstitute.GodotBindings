@@ -1,0 +1,78 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: 'true'
+
+jobs:
+  generators:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Test the generators
+        run: dotnet msbuild src/Test.proj
+
+  godot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version that the packages support, and the one that the test projects use.
+        godot: ['4.7.2', '4.8.0']
+    env:
+      GODOT_VERSION: ${{ matrix.godot }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Install Godot and a software renderer
+        run: |
+          # Godot names the first release of a version without its last zero.
+          release="${GODOT_VERSION%.0}-stable"
+          name="Godot_v${release}_mono_linux"
+          curl -sSLf --retry 3 -o "$RUNNER_TEMP/godot.zip" \
+            "https://github.com/godotengine/godot/releases/download/$release/${name}_x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/${name}_x86_64/${name}.x86_64" >> "$GITHUB_ENV"
+          sudo apt-get update
+          sudo apt-get install -y xvfb mesa-vulkan-drivers libgl1-mesa-dri
+
+      - name: Use the SDK of this Godot version
+        run: |
+          sed -i "s#Godot.NET.Sdk/[0-9.]*#Godot.NET.Sdk/$GODOT_VERSION#" src/*/*.csproj
+          grep -q "Godot.NET.Sdk/$GODOT_VERSION" src/GodotBindings.Tests/GodotBindings.Tests.csproj
+
+      - name: Test the localization
+        run: dotnet msbuild src/Test.proj -t:Localization
+
+      - name: Test the editor add-on
+        run: dotnet msbuild src/Test.proj -t:Editor
+
+      - name: Test the bindings
+        run: xvfb-run -a dotnet msbuild src/Test.proj -t:Godot

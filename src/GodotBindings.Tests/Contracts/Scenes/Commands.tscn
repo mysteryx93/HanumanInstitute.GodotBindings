@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[node name="Commands" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Sell" type="Button" parent="."]
+metadata/data_command = "Sell | ParameterPath=Ware"
+
+[node name="Rate" type="Button" parent="."]
+metadata/data_command = "Rate | Parameter=5"
+
+[node name="Restock" type="Button" parent="."]
+metadata/data_command = "Restock"
+
+[node name="Pay" type="Button" parent="."]
+metadata/data_command = "Pay | ParameterPath=Guild.Fee"

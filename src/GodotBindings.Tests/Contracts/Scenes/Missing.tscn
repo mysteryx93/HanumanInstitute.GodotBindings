@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[node name="Missing" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Guild" type="Label" parent="."]
+metadata/data_bind = "Guild.Name | FallbackValue=No guild | TargetNullValue=Unnamed guild"
+
+[node name="Ware" type="Label" parent="."]
+metadata/data_bind = "Wares[5].Name | FallbackValue=No ware"
+
+[node name="Stock" type="Label" parent="."]
+metadata/data_bind = "Stock[Lamp] | FallbackValue=None"
+
+[node name="Size" type="Label" parent="."]
+metadata/data_bind = "Guild.Size | Format=Size {0} | FallbackValue=Unknown"

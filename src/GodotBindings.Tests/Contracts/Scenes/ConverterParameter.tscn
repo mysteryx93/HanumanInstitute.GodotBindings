@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[node name="ConverterParameter" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Upper" type="Label" parent="."]
+metadata/data_bind = "Coins | Converter=NumeralConverter | ConverterParameter=Upper"
+
+[node name="Lower" type="Label" parent="."]
+metadata/data_bind = "Coins | Converter=NumeralConverter | ConverterParameter=Lower"
+
+[node name="Hard" type="Label" parent="."]
+metadata/data_bind_visible = "Difficulty | Converter=ObjectToBoolConverter | ConverterParameter=Hard"

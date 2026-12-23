@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Contracts/GuildBanner.cs" id="1"]
+
+[node name="MissingInScript" type="Control"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+
+[node name="Banner" type="Control" parent="."]
+script = ExtResource("1")
+metadata/data_bind_Members = "Guild.Size"
+metadata/data_bind_Guild = "Guild"

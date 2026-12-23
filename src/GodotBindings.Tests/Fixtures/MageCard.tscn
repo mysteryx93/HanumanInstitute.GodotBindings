@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="MageCard" type="Label"]
+metadata/data_type = "Mage"
+metadata/data_parent = "Roster"
+metadata/data_bind = "Name, parent.Title | Format=Mage {0} of {1}"

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[node name="NodePath" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Details" type="CheckBox" parent="."]
+unique_name_in_owner = true
+
+[node name="Slider" type="HSlider" parent="."]
+unique_name_in_owner = true
+
+[node name="Stats" type="PanelContainer" parent="."]
+metadata/data_bind_visible = "%Details.button_pressed"
+
+[node name="Summary" type="Label" parent="."]
+metadata/data_bind_visible = "!%Details.button_pressed"
+metadata/data_bind = "%Slider.value, Name | Format={1} {0}"

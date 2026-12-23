@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Contracts/WareRow.cs" id="1"]
+
+[node name="WareRow" type="Label"]
+script = ExtResource("1")
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Ware"
+metadata/data_bind = "Name"

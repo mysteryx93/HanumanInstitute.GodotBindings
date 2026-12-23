@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[node name="ReplacedEdit" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Delayed" type="LineEdit" parent="."]
+metadata/data_bind = "Guild.Name | Delay=150"
+
+[node name="Left" type="LineEdit" parent="."]
+metadata/data_bind = "Guild.Name | Signal=focus_exited"
+
+[node name="Other" type="Button" parent="."]

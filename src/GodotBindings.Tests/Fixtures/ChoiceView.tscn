@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Fixtures/ChoiceView.cs" id="1"]
+
+[node name="ChoiceView" type="Control"]
+script = ExtResource("1")
+metadata/data_type = "Choice"
+metadata/data_bind_EditedText = "Name | Mode=TwoWay | Signal=Committed"
+
+[node name="ValueFirst" type="SpinBox" parent="."]
+metadata/data_bind = "Amount"
+metadata/data_bind_min_value = "Minimum"
+metadata/data_bind_max_value = "Maximum"
+
+[node name="LimitsFirst" type="SpinBox" parent="."]
+metadata/data_bind_max_value = "Maximum"
+metadata/data_bind_min_value = "Minimum"
+metadata/data_bind = "Amount"

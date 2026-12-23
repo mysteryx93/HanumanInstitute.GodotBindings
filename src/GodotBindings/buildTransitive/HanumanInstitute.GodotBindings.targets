@@ -1,0 +1,15 @@
+<Project>
+  <!-- The editor add-on suggests the names that a build in the editor writes here, also when a binding or a type is wrong. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' and '$(GodotProjectDir)' != '' and '$(CompilerGeneratedFilesOutputPath)' == ''">
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <CompilerGeneratedFilesOutputPath>$([MSBuild]::EnsureTrailingSlash('$(GodotProjectDir)')).godot/godot_bindings/$(MSBuildProjectName)</CompilerGeneratedFilesOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="GodotProjectDir" />
+    <CompilerVisibleProperty Include="MSBuildProjectDirectory" />
+    <CompilerVisibleProperty Include="RootNamespace" />
+    <AdditionalFiles Include="**/*.tscn" Exclude="$(DefaultItemExcludes);.godot/**;**/bin/**;**/obj/**" />
+    <!-- The build reports the binding formats that they don't translate. -->
+    <AdditionalFiles Include="**/*.po" Exclude="$(DefaultItemExcludes);.godot/**;**/bin/**;**/obj/**" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[node name="Watched" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Coins" type="Label" parent="."]
+metadata/data_bind = "Coins | Format={0} coins"
+metadata/data_bind_visible = "IsBroken"
+
+[node name="Guild" type="Label" parent="."]
+metadata/data_bind = "Guild.Name | FallbackValue=No guild"
+
+[node name="Motto" type="Label" parent="."]
+metadata/data_bind = "Motto"

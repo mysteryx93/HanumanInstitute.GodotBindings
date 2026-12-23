@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Fixtures/ChoiceRow.tscn" id="Detail"]
+
+[node name="ChoiceDialog" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Choice"
+
+[node name="CommandFirst" type="SpinBox" parent="."]
+step = 0.1
+metadata/data_command_value_changed = "Edit"
+metadata/data_bind = "Accepted"
+
+[node name="ValueFirst" type="SpinBox" parent="."]
+step = 0.1
+metadata/data_bind = "Accepted"
+metadata/data_command_value_changed = "Edit"
+
+[node name="Name" type="LineEdit" parent="."]
+metadata/data_bind = "TrimmedName"
+
+[node name="Rows" type="HBoxContainer" parent="."]
+metadata/data_items = "Rows | res://Fixtures/ChoiceRow.tscn | ItemCommand=Edit | SelectedItem=TrimmedName | ItemValuePath=Name"
+
+[node name="Choices" type="HBoxContainer" parent="."]
+metadata/data_items = "Rows | res://Fixtures/ChoiceRow.tscn | SelectedItem=TrimmedName | ItemValuePath=Name"
+
+[node name="Detail" parent="." instance=ExtResource("Detail")]
+metadata/data_context = "Detail"

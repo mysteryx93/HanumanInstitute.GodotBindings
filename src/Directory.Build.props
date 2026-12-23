@@ -1,0 +1,22 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="../Directory.Build.props" />
+
+  <PropertyGroup>
+    <VersionPrefix>1.0-preview1</VersionPrefix>
+    <Authors>Etienne Charland</Authors>
+    <Product>HanumanInstitute.GodotBindings</Product>
+    <Copyright>Copyright © 2026 Etienne Charland</Copyright>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <RepositoryUrl>https://github.com/mysteryx93/HanumanInstitute.GodotBindings</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageTags>godot data-binding mvvm</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- A project with a readme of its own packs that one. -->
+    <PackageReadme>$(MSBuildProjectDirectory)/README.md</PackageReadme>
+    <PackageReadme Condition="!Exists('$(PackageReadme)')">$(MSBuildThisFileDirectory)README.md</PackageReadme>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(PackageReadme)" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+</Project>

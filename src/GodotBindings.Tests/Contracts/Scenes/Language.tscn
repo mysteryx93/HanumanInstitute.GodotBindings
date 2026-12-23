@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[node name="Language" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Price" type="Label" parent="."]
+metadata/data_bind = "Health | Format={0:N1} kg"
+
+[node name="Fixed" type="Label" parent="."]
+metadata/data_bind = "Health | Format={0:N1} kg | Culture=Invariant"
+
+[node name="Rent" type="Label" parent="."]
+metadata/data_bind = "Rent"
+
+[node name="RentEdit" type="LineEdit" parent="."]
+metadata/data_bind = "Rent"
+
+[node name="Culture" type="Label" parent="."]
+metadata/data_bind = "Rent | Converter=HanumanInstitute.GodotBindings.Tests.Contracts.CultureConverter"

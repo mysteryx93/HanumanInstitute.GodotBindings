@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="WatchedItems" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Shelf" type="VBoxContainer" parent="."]
+metadata/data_items = "Shelf"

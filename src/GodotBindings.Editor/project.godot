@@ -1,0 +1,8 @@
+config_version=5
+
+[application]
+config/name="Godot Bindings add-on"
+config/features=PackedStringArray("4.7")
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/godot_bindings/plugin.cfg", "res://addons/godot_bindings_tests/plugin.cfg")

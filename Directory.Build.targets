@@ -1,0 +1,6 @@
+<Project>
+  <!-- Runtime async gives clearer async call stacks. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == '$(DefaultTargetFramework)'">
+    <Features>$(Features);runtime-async=on</Features>
+  </PropertyGroup>
+</Project>

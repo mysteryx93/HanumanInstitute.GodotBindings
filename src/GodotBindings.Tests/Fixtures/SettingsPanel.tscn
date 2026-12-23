@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[node name="SettingsPanel" type="VBoxContainer"]
+metadata/data_type = "Settings"
+
+[node name="Choices" type="OptionButton" parent="."]
+item_count = 1
+popup/item_0/text = "Authored"
+metadata/data_items = "Choices | SelectedItem=Choices.CurrentItem | ItemTextPath=Name"
+
+[node name="Difficulty" type="OptionButton" parent="."]
+metadata/data_items = "Difficulties | SelectedItem=Difficulty"
+
+[node name="Mode" type="OptionButton" parent="."]
+metadata/data_items = "Modes | SelectedItem=Mode | ItemValuePath=Value"
+
+[node name="Pages" type="TabContainer" parent="."]
+metadata/data_bind = "Page"
+
+[node name="Audio" type="Control" parent="Pages"]
+
+[node name="Video" type="Control" parent="Pages"]
+
+[node name="Advanced" type="FoldableContainer" parent="."]
+metadata/data_bind = "Collapsed"
+
+[node name="Tint" type="ColorPicker" parent="."]
+metadata/data_bind = "Tint"
+
+[node name="Save" type="Button" parent="."]
+metadata/data_command = "Save"
+
+[node name="Documents" type="TabContainer" parent="."]
+metadata/data_items = "Documents | res://Fixtures/ChoiceCard.tscn | SelectedItem=Documents.CurrentItem | ItemTextPath=Name"
+
+[node name="Authored" type="Control" parent="Documents"]

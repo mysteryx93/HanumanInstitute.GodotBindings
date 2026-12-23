@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[node name="RosterPanel" type="VBoxContainer"]
+metadata/data_type = "Roster"
+
+[node name="Members" type="VBoxContainer" parent="."]
+metadata/data_items = "Members"
+
+[node name="Leader" type="PanelContainer" parent="."]
+metadata/data_content = "Leader"
+
+[node name="Health" type="ProgressBar" parent="."]
+value = 37.0
+metadata/data_bind = "Leader.Health"
+
+[node name="Level" type="LineEdit" parent="."]
+metadata/data_bind = "Level"
+
+[node name="Join" type="Button" parent="."]
+metadata/data_command = "Join"
+metadata/data_bind_disabled = "Locked"
+
+[node name="Broken" type="Label" parent="."]
+metadata/data_bind = "Broken"
+
+[node name="Late" type="LineEdit" parent="."]
+metadata/data_bind = "Level | Signal=text_submitted"

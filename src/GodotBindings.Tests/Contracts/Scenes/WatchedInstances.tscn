@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[sub_resource type="MultiMesh" id="wares"]
+resource_local_to_scene = true
+transform_format = 1
+
+[node name="WatchedInstances" type="Node3D"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+
+[node name="Wares" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("wares")
+metadata/data_items = "Wares | Instance=HanumanInstitute.GodotBindings.Tests.Contracts.WareMarker"

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[node name="ConverterEdit" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Health" type="HSlider" parent="."]
+step = 0.001
+metadata/data_bind = "Health | Converter=PercentConverter"
+
+[node name="Tint" type="ColorRect" parent="."]
+metadata/data_bind_modulate = "Health | Converter=HealthColorConverter"

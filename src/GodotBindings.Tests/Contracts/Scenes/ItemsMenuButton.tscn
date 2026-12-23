@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="ItemsMenuButton" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="List" type="MenuButton" parent="."]
+metadata/data_items = "Wares | ItemCommand=Sell | ItemTextPath=Name | ItemTooltipPath=Hint | ItemDisabledPath=IsSold"

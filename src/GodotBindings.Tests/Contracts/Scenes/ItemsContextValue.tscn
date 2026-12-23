@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="ItemsContextValue" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="List" type="VBoxContainer" parent="."]
+metadata/data_items = "Wares | res://Contracts/Scenes/WarePage.tscn | ContextPath=Coins"
+
+[node name="Pages" type="TabContainer" parent="."]
+metadata/data_items = "Wares | res://Contracts/Scenes/WarePage.tscn | ContextPath=Coins"

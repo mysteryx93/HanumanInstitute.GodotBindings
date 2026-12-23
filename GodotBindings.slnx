@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GodotBindings/GodotBindings.csproj" />
+    <Project Path="src/GodotBindings.Generators/GodotBindings.Generators.csproj" />
+    <Project Path="src/GodotBindings.Generators.Tests/GodotBindings.Generators.Tests.csproj" />
+    <Project Path="src/GodotBindings.Tests/GodotBindings.Tests.csproj" />
+    <Project Path="src/GodotLocalization/GodotLocalization.csproj" />
+    <Project Path="src/GodotLocalization.Tests/GodotLocalization.Tests.csproj" />
+  </Folder>
+</Solution>

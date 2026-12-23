@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="MissingOfSeveral" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Pair" type="Label" parent="."]
+metadata/data_bind = "Guild.Name, Coins | Format={0}: {1} | FallbackValue=No guild"
+
+[node name="Plain" type="Label" parent="."]
+metadata/data_bind = "Guild.Name, Coins | Format={0}: {1}"

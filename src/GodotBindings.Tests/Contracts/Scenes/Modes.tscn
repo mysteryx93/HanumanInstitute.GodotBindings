@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[node name="Modes" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Once" type="Label" parent="."]
+metadata/data_bind = "Coins | Mode=OneTime"
+
+[node name="Report" type="HSlider" parent="."]
+value = 7.0
+metadata/data_bind = "Slots | Mode=OneWayToSource"
+
+[node name="Show" type="HSlider" parent="."]
+metadata/data_bind = "Coins | Mode=OneWay"

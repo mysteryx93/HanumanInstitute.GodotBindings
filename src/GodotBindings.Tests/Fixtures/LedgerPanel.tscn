@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[node name="LedgerPanel" type="VBoxContainer"]
+metadata/data_type = "Ledger"
+
+[node name="Count" type="Label" parent="."]
+metadata/data_bind = "Coins | Format={0} coin | Plural={0} coins"
+
+[node name="Hoard" type="Label" parent="."]
+metadata/data_bind = "Hoard | Format={0} coin | Plural={0} coins"
+
+[node name="Key" type="Label" parent="."]
+metadata/data_bind = "Coins | Format=LEDGER_COINS"
+
+[node name="Pair" type="Label" parent="."]
+metadata/data_bind = "Name, Coins | Format={0}: {1}"
+
+[node name="Price" type="Label" parent="."]
+metadata/data_bind = "Price | Culture=fr-FR | Format={0:N2}"
+
+[node name="Invariant" type="Label" parent="."]
+metadata/data_bind = "Price | Culture=Invariant"
+
+[node name="Data" type="Label" parent="."]
+auto_translate_mode = 2
+metadata/data_bind = "Name"
+
+[node name="Plain" type="Label" parent="."]
+metadata/data_bind = "Coins"
+
+[node name="Tint" type="Label" parent="."]
+metadata/data_bind = "Tint | Target=theme_override_colors/font_color"
+
+[node name="First" type="Label" parent="."]
+metadata/data_bind = "Choices[1].Name"
+
+[node name="Score" type="SpinBox" parent="."]
+metadata/data_bind = "Scores[Hard]"
+
+[node name="Pipe" type="Label" parent="."]
+metadata/data_bind = "Name | Format=a \\| {0}"
+
+[node name="Errors" type="Label" parent="."]
+metadata/data_errors = "Name"
+
+[node name="Items" type="ItemList" parent="."]
+metadata/data_items = "Choices | SelectedItem=Selected | ItemTextPath=Name"
+
+[node name="Several" type="ItemList" parent="."]
+metadata/data_items = "Choices | SelectedItems=Picked | ItemTextPath=Name"
+
+[node name="Tabs" type="TabBar" parent="."]
+metadata/data_items = "Choices | SelectedItem=Selected | ItemTextPath=Name"

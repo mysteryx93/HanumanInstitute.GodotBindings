@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[node name="ConverterFormat" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Since" type="Label" parent="."]
+metadata/data_bind = "Since | Converter=EraConverter | Format={0:ggy年M月d日}"
+
+[node name="Ledger" type="Label" parent="."]
+metadata/data_bind = "Coins, Since | Converter=LedgerConverter | Format={0} coins since {1:ggy}"
+
+[node name="Ratio" type="ProgressBar" parent="."]
+metadata/data_bind = "Coins, Slots | Converter=RatioConverter"

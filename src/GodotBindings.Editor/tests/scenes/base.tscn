@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[node name="Base" type="VBoxContainer"]
+metadata/data_type = "Shop"
+
+[node name="Name" type="LineEdit" parent="."]
+metadata/data_bind = "Name"
+metadata/data_bind_visible = "IsOpen"

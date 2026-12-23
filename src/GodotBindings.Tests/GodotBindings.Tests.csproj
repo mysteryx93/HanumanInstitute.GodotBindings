@@ -1,0 +1,13 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>HanumanInstitute.GodotBindings.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GodotBindings/GodotBindings.csproj" />
+    <ProjectReference Include="../GodotBindings.Generators/GodotBindings.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Import Project="../GodotBindings/buildTransitive/HanumanInstitute.GodotBindings.targets" />
+</Project>

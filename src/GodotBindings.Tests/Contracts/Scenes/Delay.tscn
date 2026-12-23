@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[node name="Delay" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Search" type="LineEdit" parent="."]
+metadata/data_bind = "Name | Delay=150"
+
+[node name="Slots" type="HSlider" parent="."]
+metadata/data_bind = "Slots | Delay=150"
+
+[node name="Other" type="Button" parent="."]

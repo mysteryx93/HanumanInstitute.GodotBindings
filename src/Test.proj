@@ -1,0 +1,48 @@
+<Project DefaultTargets="Unit">
+  <Import Project="../Directory.Build.props" />
+
+  <PropertyGroup>
+    <!-- A Godot build with .NET support: pass -p:GodotPath=... or set GODOT_BIN. -->
+    <GodotPath Condition="'$(GodotPath)' == ''">$(GODOT_BIN)</GodotPath>
+    <GodotPath Condition="'$(GodotPath)' == ''">godot</GodotPath>
+    <LocalizationSuite>$(MSBuildThisFileDirectory)GodotLocalization.Tests</LocalizationSuite>
+    <AddOn>$(MSBuildThisFileDirectory)GodotBindings.Editor</AddOn>
+    <GodotSuite>$(MSBuildThisFileDirectory)GodotBindings.Tests</GodotSuite>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Some engine defects show only on the Vulkan renderers. -->
+    <GodotRenderer Include="gl_compatibility;forward_plus" />
+  </ItemGroup>
+
+  <Target Name="Unit">
+    <Exec Command="dotnet run --project &quot;$(MSBuildThisFileDirectory)GodotBindings.Generators.Tests&quot; -- -noLogo -failSkips" />
+  </Target>
+
+  <!-- A Godot build without .NET support would only hang. -->
+  <Target Name="RequireDotNet">
+    <Exec Command="&quot;$(GodotPath)&quot; --version" ConsoleToMSBuild="true" StandardOutputImportance="low" IgnoreExitCode="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="GodotVersion" />
+    </Exec>
+    <Error Condition="!$(GodotVersion.Contains('.mono.'))" Text="'$(GodotPath)' is not a Godot build with .NET support ($(GodotVersion)). Set GODOT_BIN to one." />
+  </Target>
+
+  <!-- The suites cause some errors on purpose, and fail on any other. So only their exit code counts. -->
+  <Target Name="Localization" DependsOnTargets="RequireDotNet">
+    <Exec Command="dotnet build &quot;$(LocalizationSuite)&quot; -nologo -v:q" />
+    <Exec Command="&quot;$(GodotPath)&quot; --headless --path &quot;$(LocalizationSuite)&quot; --import" IgnoreStandardErrorWarningFormat="true" />
+    <Exec Command="&quot;$(GodotPath)&quot; --headless --path &quot;$(LocalizationSuite)&quot;" Timeout="60000" IgnoreStandardErrorWarningFormat="true" />
+  </Target>
+
+  <Target Name="Editor">
+    <Exec Command="&quot;$(GodotPath)&quot; --headless --path &quot;$(AddOn)&quot; --script res://tests/run.gd" Timeout="60000" IgnoreStandardErrorWarningFormat="true" ContinueOnError="ErrorAndContinue" />
+    <!-- The Inspector and its undo history exist only in the editor. -->
+    <Exec Command="&quot;$(GodotPath)&quot; --headless --editor --path &quot;$(AddOn)&quot;" EnvironmentVariables="GODOT_BINDINGS_TEST=1" Timeout="60000" IgnoreStandardErrorWarningFormat="true" />
+  </Target>
+
+  <!-- Runs in a window: the MultiMesh checks need a renderer. -->
+  <Target Name="Godot" DependsOnTargets="RequireDotNet">
+    <Exec Command="dotnet build &quot;$(GodotSuite)&quot; -nologo -v:q" />
+    <Exec Command="&quot;$(GodotPath)&quot; --headless --path &quot;$(GodotSuite)&quot; --import" IgnoreStandardErrorWarningFormat="true" />
+    <Exec Command="&quot;$(GodotPath)&quot; --path &quot;$(GodotSuite)&quot; --rendering-method %(GodotRenderer.Identity)" Timeout="600000" IgnoreStandardErrorWarningFormat="true" />
+  </Target>
+</Project>

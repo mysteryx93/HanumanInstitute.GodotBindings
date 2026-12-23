@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[node name="ResourceModel" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Price" type="Label" parent="."]
+metadata/data_bind = "Potion.Price"
+
+[node name="Refill" type="Label" parent="."]
+metadata/data_bind = "Potion.Refill.Price"
+
+[node name="Edit" type="SpinBox" parent="."]
+metadata/data_bind = "Potion.Price"

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Fixtures/StatsTemplate.tscn" id="1"]
+
+[node name="StatsPanel" instance=ExtResource("1")]
+
+[node name="Level" parent="." index="0"]
+metadata/data_bind = "Level | Format=Level {0:N1}"
+
+[node name="Difficulty" parent="." index="2"]
+metadata/data_bind = "Difficulty"
+
+[node name="LevelEdit" type="SpinBox" parent="."]
+step = 0.1
+metadata/data_bind = "Level"
+
+[node name="SpeedEdit" type="SpinBox" parent="."]
+step = 0.1
+metadata/data_bind = "Speed"
+
+[node name="Sound" type="CheckButton" parent="."]
+metadata/data_bind = "!Muted"
+
+[node name="Choices" type="OptionButton" parent="."]
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_1/text = "Normal"
+popup/item_2/text = "Hard"
+metadata/data_bind = "Difficulty"

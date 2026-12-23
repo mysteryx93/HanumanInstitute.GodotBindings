@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[node name="SpinBoxFocusExited" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Slots" type="SpinBox" parent="."]
+metadata/data_bind = "Slots | Signal=focus_exited"
+
+[node name="Other" type="Button" parent="."]

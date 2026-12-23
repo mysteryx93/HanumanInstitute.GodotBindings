@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="KnightCard" type="Label"]
+metadata/data_type = "Knight"
+metadata/data_parent = "Roster"
+metadata/data_bind = "Name, parent.Title | Format=Knight {0} of {1}"

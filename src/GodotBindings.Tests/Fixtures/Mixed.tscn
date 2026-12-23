@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Fixtures/MixedView.cs" id="1"]
+[node name="Mixed" type="Control"]
+script = ExtResource("1")
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Choice"
+[node name="Fire" type="Button" parent="."]
+metadata/data_command = "Edit"

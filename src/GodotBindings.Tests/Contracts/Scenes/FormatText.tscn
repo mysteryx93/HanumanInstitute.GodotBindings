@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[node name="FormatText" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Coins" type="Label" parent="."]
+text = "{1} keeps {0} coins"
+metadata/data_bind = "Coins, Name | Format=Text"
+
+[node name="Key" type="Label" parent="."]
+text = "COINS_LABEL"
+metadata/data_bind = "Coins | Format=Text"
+
+[node name="Hours" type="Label" parent="."]
+translation_context = "shop"
+text = "Close at {0}"
+metadata/data_bind = "Coins | Format=Text"
+
+[node name="Tooltip" type="Label" parent="."]
+text = "Shop"
+tooltip_text = "{0} coins in the shop"
+metadata/data_bind_tooltip_text = "Coins | Format=Text"
+
+[node name="Plural" type="Label" parent="."]
+text = "{0} coin"
+metadata/data_bind = "Coins | Format=Text | Plural={0} coins"
+
+[node name="Raw" type="Label" parent="."]
+auto_translate_mode = 2
+text = "{1} keeps {0} coins"
+metadata/data_bind = "Coins, Name | Format=Text"

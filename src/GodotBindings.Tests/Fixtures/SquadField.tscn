@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="SquadField" type="Node3D"]
+metadata/data_type = "Squad"
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="Units" type="Node3D" parent="."]
+metadata/data_items = "Units | res://Fixtures/UnitView.tscn"

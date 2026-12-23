@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="box"]
+
+[sub_resource type="MultiMesh" id="alive"]
+resource_local_to_scene = true
+transform_format = 1
+mesh = SubResource("box")
+
+[sub_resource type="MultiMesh" id="fallen"]
+resource_local_to_scene = true
+transform_format = 1
+mesh = SubResource("box")
+
+[node name="SquadKinds" type="Node3D"]
+metadata/data_type = "Squad"
+
+[node name="Kinds" type="Node3D" parent="."]
+metadata/data_items = "Units | Instance=UnitKinds"
+
+[node name="Alive" type="MultiMeshInstance3D" parent="Kinds"]
+multimesh = SubResource("alive")
+
+[node name="Fallen" type="MultiMeshInstance3D" parent="Kinds"]
+multimesh = SubResource("fallen")

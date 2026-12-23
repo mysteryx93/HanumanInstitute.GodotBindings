@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="box"]
+
+[sub_resource type="MultiMesh" id="markers"]
+resource_local_to_scene = true
+transform_format = 1
+mesh = SubResource("box")
+use_colors = true
+use_custom_data = true
+
+[node name="SquadMarkers" type="Node3D"]
+metadata/data_type = "Squad"
+
+[node name="Markers" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("markers")
+metadata/data_items = "Units | Instance=UnitMarker"

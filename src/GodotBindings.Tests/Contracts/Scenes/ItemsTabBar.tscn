@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="ItemsTabBar" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="List" type="TabBar" parent="."]
+metadata/data_items = "Wares | SelectedItem=Ware | ItemTextPath=Name | ItemTooltipPath=Hint | ItemDisabledPath=IsSold"

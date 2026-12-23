@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>HanumanInstitute.GodotBindings</AssemblyName>
+    <RootNamespace>HanumanInstitute.GodotBindings</RootNamespace>
+    <PackageId>HanumanInstitute.GodotBindings</PackageId>
+    <Description>Compile-time checked data binding for Godot C#: two-way editing, lists, commands and translation from scene metadata.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <GodotDisabledSourceGenerators>ScriptPathAttribute</GodotDisabledSourceGenerators>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>../StrongName.snk</AssemblyOriginatorKeyFile>
+    <PackageIcon>icon_64x64.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GodotBindings.Generators/GodotBindings.Generators.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="../GodotLocalization/GodotLocalization.csproj" />
+    <PackageReference Include="GodotSharp" />
+    <PackageReference Include="Godot.SourceGenerators" PrivateAssets="all" ReferenceOutputAssembly="false" />
+    <None Update="buildTransitive/*.targets" Pack="true" PackagePath="buildTransitive/HanumanInstitute.GodotBindings.targets" />
+    <None Include="../icon_64x64.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <Target Name="PackGenerator" BeforeTargets="_GetPackageFiles">
+    <MSBuild Projects="../GodotBindings.Generators/GodotBindings.Generators.csproj" Targets="GetTargetPath"
+             Properties="Configuration=$(Configuration);TargetFramework=netstandard2.0">
+      <Output TaskParameter="TargetOutputs" ItemName="_BindingAnalyzer" />
+    </MSBuild>
+    <ItemGroup>
+      <None Include="@(_BindingAnalyzer)" Pack="true" PackagePath="analyzers/dotnet/cs/" />
+    </ItemGroup>
+  </Target>
+</Project>

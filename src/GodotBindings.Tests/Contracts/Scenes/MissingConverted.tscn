@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="MissingConverted" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Loud" type="Label" parent="."]
+metadata/data_bind = "Motto | Converter=LoudConverter | TargetNullValue=Silent"
+
+[node name="Size" type="Label" parent="."]
+metadata/data_bind = "Guild.Size | Converter=SizeConverter | FallbackValue=No guild"

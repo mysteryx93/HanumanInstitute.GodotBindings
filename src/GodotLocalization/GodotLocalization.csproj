@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>HanumanInstitute.GodotLocalization</AssemblyName>
+    <RootNamespace>HanumanInstitute.GodotLocalization</RootNamespace>
+    <PackageId>HanumanInstitute.GodotLocalization</PackageId>
+    <Description>Translate texts with plurals and values in Godot C#, and switch the language and culture together.</Description>
+    <PackageTags>godot localization translation i18n</PackageTags>
+    <PackageProjectUrl>$(RepositoryUrl)/blob/main/docs/localization.md</PackageProjectUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <GodotDisabledSourceGenerators>ScriptPathAttribute</GodotDisabledSourceGenerators>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>../StrongName.snk</AssemblyOriginatorKeyFile>
+    <PackageIcon>icon_64x64.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="GodotSharp" />
+    <PackageReference Include="Godot.SourceGenerators" PrivateAssets="all" ReferenceOutputAssembly="false" />
+    <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" />
+    <None Include="../icon_64x64.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

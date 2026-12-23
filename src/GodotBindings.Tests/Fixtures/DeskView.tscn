@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="Shader" id="1"]
+code = "shader_type canvas_item; uniform float glow;"
+
+[sub_resource type="ShaderMaterial" id="2"]
+shader = SubResource("1")
+
+[node name="DeskView" type="VBoxContainer"]
+metadata/data_type = "Desk"
+
+[node name="Act" type="Button" parent="."]
+metadata/data_command = "Act"
+
+[node name="Pages" type="TabContainer" parent="."]
+metadata/data_items = "Pages | res://Fixtures/ChoiceRow.tscn | SelectedItem=Page"
+metadata/data_command_tab_changed = "CountTab"
+
+[node name="Menu" type="MenuButton" parent="."]
+metadata/data_items = "Pages | ItemTextPath=Name | ItemCommand=Act | SelectedItem=Page"
+
+[node name="Rank" type="Label" parent="."]
+metadata/data_bind = "Rank | Format=Rank: {0} ({0:D})"
+
+[node name="Glow" type="ColorRect" parent="."]
+material = SubResource("2")
+metadata/data_bind_Glow = "Heat | Target=material:shader_parameter/glow"
+
+[node name="Typo" type="ColorRect" parent="."]
+material = SubResource("2")
+metadata/data_bind_Glow = "Heat | Target=material:shader_parameter/glwo"
+
+[node name="Sizes" type="OptionButton" parent="."]
+metadata/data_items = "Sizes | SelectedItem=Size"

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Contracts/gauge.gd" id="1"]
+
+[node name="ScriptEdit" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Health" type="ProgressBar" parent="."]
+script = ExtResource("1")
+metadata/data_bind_rating = "Coins | Signal=rating_changed"

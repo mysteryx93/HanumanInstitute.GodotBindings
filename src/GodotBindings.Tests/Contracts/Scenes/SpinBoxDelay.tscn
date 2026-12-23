@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[node name="SpinBoxDelay" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Slots" type="SpinBox" parent="."]
+metadata/data_bind = "Slots | Delay=5000"
+
+[node name="Other" type="Button" parent="."]

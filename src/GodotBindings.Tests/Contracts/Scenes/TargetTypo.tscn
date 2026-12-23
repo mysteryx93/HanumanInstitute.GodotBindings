@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[node name="TargetTypo" type="VBoxContainer"]
+metadata/data_type = "HanumanInstitute.GodotBindings.Tests.Contracts.Shop"
+[node name="Tint" type="Label" parent="."]
+metadata/data_bind = "Name"
+metadata/data_bind_tint = "Coins | Target=theme_override_constants/outline_sise"
